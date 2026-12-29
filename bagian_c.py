@@ -3,6 +3,9 @@ Bagian C — Hash Table (35%)
 Dikerjakan oleh: Novisen Sukmawati (2603061011)
 """
 
+import random
+import string
+
 
 class HashTable:
     """Implementasi Hash Table dengan penanganan collision secara chaining."""
@@ -95,5 +98,73 @@ def uji_hash_table() -> None:
     print(f"Jumlah data akhir    -> Hasil: {ht.jumlah_data} | Harapan: 4")
 
 
+def buat_kunci_acak(jumlah: int = 1000, panjang: int = 8, seed: int = 42) -> list[str]:
+    """Membuat daftar kunci string acak unik sebanyak `jumlah` dengan panjang `panjang` huruf."""
+    rng = random.Random(seed)
+    kunci_set = set()
+    hasil = []
+    while len(hasil) < jumlah:
+        k = "".join(rng.choices(string.ascii_lowercase, k=panjang))
+        if k not in kunci_set:
+            kunci_set.add(k)
+            hasil.append(k)
+    return hasil
+
+
+def eksperimen_faktor_beban() -> list[dict]:
+    """
+    Mengisi HashTable dengan 1.000 kunci string acak pada faktor beban 0.25, 0.5, 1, dan 2
+    (kapasitas 4000, 2000, 1000, 500) tanpa rehashing, lalu mencatat statistik collision.
+    """
+    jumlah_kunci = 1000
+    kunci_acak = buat_kunci_acak(jumlah=jumlah_kunci, panjang=8, seed=42)
+    konfigurasi = [
+        (0.25, 4000),
+        (0.50, 2000),
+        (1.00, 1000),
+        (2.00, 500),
+    ]
+
+    hasil_eksperimen = []
+    print("\n=== Eksperimen Bagian C: Pengaruh Faktor Beban (1.000 Kunci String Acak, Tanpa Rehashing) ===")
+    header = (
+        f"{'Faktor Beban':>12} | {'Kapasitas':>9} | {'Slot Terisi':>11} | "
+        f"{'Collision':>9} | {'Rantai Terpanjang':>17} | {'Rata2 Perbandingan':>18}"
+    )
+    print(header)
+    print("-" * len(header))
+
+    for faktor_beban, kapasitas in konfigurasi:
+        ht = HashTable(kapasitas=kapasitas, rehashing=False)
+        for idx, k in enumerate(kunci_acak):
+            ht.simpan(k, idx)
+
+        slot_terisi = sum(1 for rantai in ht.tabel if len(rantai) > 0)
+        jumlah_collision = ht.jumlah_data - slot_terisi
+        rantai_terpanjang = max(len(rantai) for rantai in ht.tabel)
+
+        total_perbandingan = 0
+        for k in kunci_acak:
+            _, perbandingan = ht.ambil(k, hitung_perbandingan=True)
+            total_perbandingan += perbandingan
+        rata_perbandingan = total_perbandingan / jumlah_kunci
+
+        print(
+            f"{faktor_beban:>12.2f} | {kapasitas:>9} | {slot_terisi:>11} | "
+            f"{jumlah_collision:>9} | {rantai_terpanjang:>17} | {rata_perbandingan:>18.3f}"
+        )
+        hasil_eksperimen.append({
+            "faktor_beban": faktor_beban,
+            "kapasitas": kapasitas,
+            "slot_terisi": slot_terisi,
+            "collision": jumlah_collision,
+            "rantai_terpanjang": rantai_terpanjang,
+            "rata_perbandingan": rata_perbandingan,
+        })
+
+    return hasil_eksperimen
+
+
 if __name__ == "__main__":
     uji_hash_table()
+    eksperimen_faktor_beban()
