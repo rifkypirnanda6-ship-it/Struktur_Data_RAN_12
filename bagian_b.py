@@ -3,6 +3,8 @@ Bagian B — Linked List (35%)
 Dikerjakan oleh: Aprilinusdi Aril (2603061013)
 """
 
+import time
+
 
 class Simpul:
     """Representasi satu node pada Linked List."""
@@ -131,5 +133,54 @@ def uji_senarai_berantai() -> None:
     print(f"Hapus nilai tidak ada (999) -> Status: {status_hilang} (Harapan: False) | Hasil: {sb.ke_list()} | Harapan: [20, 40]")
 
 
+def bandingkan_performa() -> dict:
+    """
+    Membandingkan SenaraiBerantai vs list Python pada dua operasi:
+    1. Sisip di awal 10.000 kali.
+    2. Akses indeks tengah (5.000) sebanyak 1.000 kali pada data 10.000 elemen.
+    """
+    jumlah_elemen = 10000
+    jumlah_akses = 1000
+    indeks_tengah = jumlah_elemen // 2
+
+    # Operasi 1: Sisip di awal 10.000 kali
+    sb = SenaraiBerantai()
+    mulai = time.perf_counter()
+    for i in range(jumlah_elemen):
+        sb.sisip_di_awal(i)
+    waktu_sb_sisip = (time.perf_counter() - mulai) * 1000.0
+
+    py_list = []
+    mulai = time.perf_counter()
+    for i in range(jumlah_elemen):
+        py_list.insert(0, i)
+    waktu_list_sisip = (time.perf_counter() - mulai) * 1000.0
+
+    # Operasi 2: Akses indeks tengah 1.000 kali pada data 10.000 elemen
+    mulai = time.perf_counter()
+    for _ in range(jumlah_akses):
+        _ = sb.ambil(indeks_tengah)
+    waktu_sb_akses = (time.perf_counter() - mulai) * 1000.0
+
+    mulai = time.perf_counter()
+    for _ in range(jumlah_akses):
+        _ = py_list[indeks_tengah]
+    waktu_list_akses = (time.perf_counter() - mulai) * 1000.0
+
+    print("\n=== Benchmark Bagian B: SenaraiBerantai vs list Python ===")
+    print(f"{'Operasi':<42} | {'SenaraiBerantai (ms)':>20} | {'list Python (ms)':>18}")
+    print("-" * 86)
+    print(f"{'Sisip di awal (10.000 kali)':<42} | {waktu_sb_sisip:>20.3f} | {waktu_list_sisip:>18.3f}")
+    print(f"{'Akses indeks tengah (1.000 kali)':<42} | {waktu_sb_akses:>20.3f} | {waktu_list_akses:>18.3f}")
+
+    return {
+        "sb_sisip_ms": waktu_sb_sisip,
+        "list_sisip_ms": waktu_list_sisip,
+        "sb_akses_ms": waktu_sb_akses,
+        "list_akses_ms": waktu_list_akses,
+    }
+
+
 if __name__ == "__main__":
     uji_senarai_berantai()
+    bandingkan_performa()
