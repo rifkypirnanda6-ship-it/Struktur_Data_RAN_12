@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470">
+  <style>
+    .title { font: bold 16px sans-serif; fill: #1e293b; }
+    .subtitle { font: 12px sans-serif; fill: #475569; }
+    .box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .merge { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 6; }
+    .leaf { fill: #f8fafc; stroke: #64748b; stroke-width: 1.5; rx: 6; }
+    .txt { font: bold 12px monospace; fill: #0f172a; text-anchor: middle; dominant-baseline: middle; }
+    .line { stroke: #94a3b8; stroke-width: 1.5; fill: none; }
+    .mline { stroke: #10b981; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+  </style>
+  <rect width="880" height="470" fill="#ffffff"/>
+  <text x="440" y="26" class="title" text-anchor="middle">Pohon Rekursi Merge Sort — [38, 27, 43, 3, 9, 82, 10, 15]</text>
+  <text x="440" y="45" class="subtitle" text-anchor="middle">Pembagian seimbang (tengah = len // 2) hingga ukuran 1, lalu digabung berurutan</text>
+
+  <!-- Split lines -->
+  <path class="line" d="M440,95 L230,130 M440,95 L650,130"/>
+  <path class="line" d="M230,165 L125,200 M230,165 L335,200"/>
+  <path class="line" d="M650,165 L545,200 M650,165 L755,200"/>
+  <path class="line" d="M125,235 L75,270 M125,235 L175,270"/>
+  <path class="line" d="M335,235 L285,270 M335,235 L385,270"/>
+  <path class="line" d="M545,235 L495,270 M545,235 L595,270"/>
+  <path class="line" d="M755,235 L705,270 M755,235 L805,270"/>
+
+  <!-- Merge lines -->
+  <path class="mline" d="M75,305 L125,335 M175,305 L125,335"/>
+  <path class="mline" d="M285,305 L335,335 M385,305 L335,335"/>
+  <path class="mline" d="M495,305 L545,335 M595,305 L545,335"/>
+  <path class="mline" d="M705,305 L755,335 M805,305 L755,335"/>
+  <path class="mline" d="M125,370 L230,395 M335,370 L230,395"/>
+  <path class="mline" d="M545,370 L650,395 M755,370 L650,395"/>
+  <path class="mline" d="M230,430 L440,445 M650,430 L440,445"/>
+
+  <!-- Level 0 -->
+  <rect class="box" x="305" y="60" width="270" height="35"/>
+  <text x="440" y="78" class="txt">[38, 27, 43, 3, 9, 82, 10, 15]</text>
+
+  <!-- Level 1 -->
+  <rect class="box" x="145" y="130" width="170" height="35"/>
+  <text x="230" y="148" class="txt">[38, 27, 43, 3]</text>
+  <rect class="box" x="565" y="130" width="170" height="35"/>
+  <text x="650" y="148" class="txt">[9, 82, 10, 15]</text>
+
+  <!-- Level 2 -->
+  <rect class="box" x="75" y="200" width="100" height="35"/>
+  <text x="125" y="218" class="txt">[38, 27]</text>
+  <rect class="box" x="285" y="200" width="100" height="35"/>
+  <text x="335" y="218" class="txt">[43, 3]</text>
+  <rect class="box" x="495" y="200" width="100" height="35"/>
+  <text x="545" y="218" class="txt">[9, 82]</text>
+  <rect class="box" x="705" y="200" width="100" height="35"/>
+  <text x="755" y="218" class="txt">[10, 15]</text>
+
+  <!-- Level 3 (leaves) -->
+  <rect class="leaf" x="47" y="270" width="56" height="35"/><text x="75" y="288" class="txt">[38]</text>
+  <rect class="leaf" x="147" y="270" width="56" height="35"/><text x="175" y="288" class="txt">[27]</text>
+  <rect class="leaf" x="257" y="270" width="56" height="35"/><text x="285" y="288" class="txt">[43]</text>
+  <rect class="leaf" x="357" y="270" width="56" height="35"/><text x="385" y="288" class="txt">[3]</text>
+  <rect class="leaf" x="467" y="270" width="56" height="35"/><text x="495" y="288" class="txt">[9]</text>
+  <rect class="leaf" x="567" y="270" width="56" height="35"/><text x="595" y="288" class="txt">[82]</text>
+  <rect class="leaf" x="677" y="270" width="56" height="35"/><text x="705" y="288" class="txt">[10]</text>
+  <rect class="leaf" x="777" y="270" width="56" height="35"/><text x="805" y="288" class="txt">[15]</text>
+
+  <!-- Merge Level 2 -->
+  <rect class="merge" x="75" y="335" width="100" height="35"/><text x="125" y="353" class="txt">[27, 38]</text>
+  <rect class="merge" x="285" y="335" width="100" height="35"/><text x="335" y="353" class="txt">[3, 43]</text>
+  <rect class="merge" x="495" y="335" width="100" height="35"/><text x="545" y="353" class="txt">[9, 82]</text>
+  <rect class="merge" x="705" y="335" width="100" height="35"/><text x="755" y="353" class="txt">[10, 15]</text>
+
+  <!-- Merge Level 1 -->
+  <rect class="merge" x="145" y="395" width="170" height="35"/><text x="230" y="413" class="txt">[3, 27, 38, 43]</text>
+  <rect class="merge" x="565" y="395" width="170" height="35"/><text x="650" y="413" class="txt">[9, 10, 15, 82]</text>
+
+  <!-- Merge Level 0 -->
+  <rect class="merge" x="305" y="430" width="270" height="35"/><text x="440" y="448" class="txt">[3, 9, 10, 15, 27, 38, 43, 82]</text>
+</svg>
